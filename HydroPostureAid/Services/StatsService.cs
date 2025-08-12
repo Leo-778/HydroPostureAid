@@ -31,9 +31,9 @@ namespace HydroPostureAid.Services
             }
             return s;
         }
-        public void AddWater(double ml)  { if (ml   > 0) { Day(DateTime.Now).WaterMl     += ml;      StatsStore.Save(_map); } }
-        public void AddKegel(int count)  { if (count> 0) { Day(DateTime.Now).KegelCount  += count;   StatsStore.Save(_map); } }
-        public void AddStand(int minutes){ if (minutes>0){ Day(DateTime.Now).StandMinutes+= minutes; _lastStandUtc=DateTime.UtcNow; StatsStore.Save(_map);} }
+        public void AddWater(double ml) { if (ml > 0) { Day(DateTime.Now).WaterMl += ml; StatsStore.Save(_map); } }
+        public void AddKegel(int count) { if (count > 0) { Day(DateTime.Now).KegelCount += count; StatsStore.Save(_map); } }
+        public void AddStand(int minutes) { if (minutes > 0) { Day(DateTime.Now).StandMinutes += minutes; _lastStandUtc = DateTime.UtcNow; StatsStore.Save(_map); } }
 
         public double HoursSinceLastStand() => (DateTime.UtcNow - _lastStandUtc).TotalHours;
 

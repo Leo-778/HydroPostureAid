@@ -44,7 +44,7 @@ namespace HydroPostureAid
                 if (r.Message == null) r.Message = string.Empty;
             }
             if (string.IsNullOrWhiteSpace(s.ActiveStart)) s.ActiveStart = "08:00";
-            if (string.IsNullOrWhiteSpace(s.ActiveEnd))   s.ActiveEnd   = "22:00";
+            if (string.IsNullOrWhiteSpace(s.ActiveEnd)) s.ActiveEnd = "22:00";
             if (s.SnoozeMinutes <= 0) s.SnoozeMinutes = 10;
             return s;
         }
@@ -59,11 +59,11 @@ namespace HydroPostureAid
                 var s = new AppSettings();
                 s.Reminders.Clear();
                 if (old.Water != null)
-                    s.Reminders.Add(new ReminderItem{ Title=old.Water.Title, Message=old.Water.Message, IntervalMinutes=old.Water.IntervalMinutes, Channels=HydroPostureAid.Models.ChannelKind.TrayBalloon, Enabled=old.Water.Enabled, Category=HydroPostureAid.Models.ReminderCategory.Water});
+                    s.Reminders.Add(new ReminderItem { Title = old.Water.Title, Message = old.Water.Message, IntervalMinutes = old.Water.IntervalMinutes, Channels = HydroPostureAid.Models.ChannelKind.TrayBalloon, Enabled = old.Water.Enabled, Category = HydroPostureAid.Models.ReminderCategory.Water });
                 if (old.Stand != null)
-                    s.Reminders.Add(new ReminderItem{ Title=old.Stand.Title, Message=old.Stand.Message, IntervalMinutes=old.Stand.IntervalMinutes, Channels=HydroPostureAid.Models.ChannelKind.TrayBalloon, Enabled=old.Stand.Enabled, Category=HydroPostureAid.Models.ReminderCategory.Stand});
+                    s.Reminders.Add(new ReminderItem { Title = old.Stand.Title, Message = old.Stand.Message, IntervalMinutes = old.Stand.IntervalMinutes, Channels = HydroPostureAid.Models.ChannelKind.TrayBalloon, Enabled = old.Stand.Enabled, Category = HydroPostureAid.Models.ReminderCategory.Stand });
                 if (old.Kegel != null)
-                    s.Reminders.Add(new ReminderItem{ Title=old.Kegel.Title, Message=old.Kegel.Message, IntervalMinutes=old.Kegel.IntervalMinutes, Channels=HydroPostureAid.Models.ChannelKind.TrayBalloon, Enabled=old.Kegel.Enabled, Category=HydroPostureAid.Models.ReminderCategory.Kegel});
+                    s.Reminders.Add(new ReminderItem { Title = old.Kegel.Title, Message = old.Kegel.Message, IntervalMinutes = old.Kegel.IntervalMinutes, Channels = HydroPostureAid.Models.ChannelKind.TrayBalloon, Enabled = old.Kegel.Enabled, Category = HydroPostureAid.Models.ReminderCategory.Kegel });
                 s.SnoozeMinutes = old.SnoozeMinutes;
                 s.ActiveStart = old.ActiveStart; s.ActiveEnd = old.ActiveEnd;
                 s.StartWithWindows = old.StartWithWindows; s.MuteUntilUtc = old.MuteUntilUtc;
